@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이미지 비교</title>
+</head>
+<body>
+    <h1>이미지 비교 프로그램</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="image">이미지 업로드:</label>
+        <input type="file" name="image" id="image" accept="image/*" required>
+        <button type="submit">제출</button>
+    </form>
+    <hr>
+    <div id="result">
+        {% if result %}
+            <h2>결과:</h2>
+            <p>유사도: {{ result }}%</p>
+            <h3>업로드된 이미지:</h3>
+            <img src="{{ image_url }}" alt="Uploaded Image" width="300">
+        {% endif %}
+    </div>
+</body>
+</html>
